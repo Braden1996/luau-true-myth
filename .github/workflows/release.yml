@@ -26,11 +26,12 @@ jobs:
         run: |
           git merge-base --is-ancestor "$GITHUB_SHA" origin/main
           grep -Fq "version = \"${TAG#v}\"" packages/libraries/luau/pure/true-myth/src/TrueMyth.luau
-      - uses: Braden1996/sergeant-releases/actions/setup@v0.18.0
+      - uses: Braden1996/sergeant-releases/actions/setup@v0.18.2
         with:
           seal-sysctl: "true"
-      - uses: Braden1996/sergeant-releases/actions/setup-luau@v0.18.0
+      - uses: Braden1996/sergeant-releases/actions/setup-luau@v0.18.2
         with:
+          woof-version: v0.3.3
           luau-ast: "true"
       - uses: jdx/mise-action@d5574b52816a478f9d4e6529a3f6ff17a8a36785 # v5.2.8
         env:
@@ -42,7 +43,7 @@ jobs:
         run: |
           mkdir -p ../sergeant/dist/npm
           npm pack --pack-destination ../sergeant/dist/npm @sgt-build/tsconfig@0.15.0 @sgt-build/oxlint-config@0.15.0
-      - uses: Braden1996/sergeant-releases/actions/ci@v0.18.0
+      - uses: Braden1996/sergeant-releases/actions/ci@v0.18.2
 
   publish:
     needs: verify
@@ -55,7 +56,9 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: Braden1996/sergeant-releases/actions/setup-luau@v0.18.0
-      - uses: Braden1996/sergeant-releases/actions/release-woof@v0.18.0
+      - uses: Braden1996/sergeant-releases/actions/setup-luau@v0.18.2
+        with:
+          woof-version: v0.3.3
+      - uses: Braden1996/sergeant-releases/actions/release-woof@v0.18.2
         with:
           extra-artifacts: dist/TrueMyth.lua
