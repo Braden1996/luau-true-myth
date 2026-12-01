@@ -28,10 +28,11 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: Braden1996/sergeant-releases/actions/setup@v0.18.2
+      - uses: Braden1996/sergeant-releases/actions/setup@v0.18.3
         with:
+          version: v0.18.3
           seal-sysctl: "true"
-      - uses: Braden1996/sergeant-releases/actions/setup-luau@v0.18.2
+      - uses: Braden1996/sergeant-releases/actions/setup-luau@v0.18.3
         with:
           woof-version: v0.3.3
           luau-ast: "true"
@@ -47,7 +48,7 @@ jobs:
           npm pack --pack-destination ../sergeant/dist/npm @sgt-build/tsconfig@0.15.0 @sgt-build/oxlint-config@0.15.0
       - run: sgt --no-daemon install --frozen
       - id: deploy
-        uses: Braden1996/sergeant-releases/actions/deploy-astro-pages@v0.18.2
+        uses: Braden1996/sergeant-releases/actions/deploy-astro-pages@v0.18.3
         with:
           unit: "@luau-true-myth/docs"
           deploy: "true"
