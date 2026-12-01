@@ -28,6 +28,18 @@
     "noUnitCycles": true,
   },
   "check": {
+    "docs-api": {
+      "description": "Check that docs cover the public Luau API",
+      "cache": true,
+      "inputs": [
+        "docs/api/**/*.md",
+        "packages/libraries/luau/pure/true-myth/src/*.luau",
+        "packages/runtimes/docs/src/lib/api-reference.ts",
+        "tests/docs/check-api-reference.ts",
+      ],
+      "tools": ["bun"],
+      "run": ["bun", "tests/docs/check-api-reference.ts"],
+    },
     "strict-lint": {
       "description": "Enforce Luau source conventions",
       "cache": true,
