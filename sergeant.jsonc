@@ -15,7 +15,6 @@
     "secrets",
   ],
   "packages": ["packages/libraries/*/*/*", "packages/runtimes/*"],
-  "typescript": { "tsconfig": "repo" },
   "luau": {
     "target": "luau",
     "runtime": "lune",
