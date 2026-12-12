@@ -22,11 +22,11 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: Braden1996/sergeant-releases/actions/setup@v0.23.0
+      - uses: Braden1996/sergeant-releases/actions/setup@v0.24.0
         with:
           version: v0.18.3
           seal-sysctl: "true"
-      - uses: Braden1996/sergeant-releases/actions/setup-luau@v0.23.0
+      - uses: Braden1996/sergeant-releases/actions/setup-luau@v0.24.0
         with:
           woof-version: v0.3.5
           luau-ast: "true"
@@ -40,4 +40,4 @@ jobs:
         run: |
           mkdir -p ../sergeant/dist/npm
           npm pack --pack-destination ../sergeant/dist/npm @sgt-build/tsconfig@0.15.0 @sgt-build/oxlint-config@0.15.0
-      - uses: Braden1996/sergeant-releases/actions/ci@v0.23.0
+      - uses: Braden1996/sergeant-releases/actions/ci@v0.24.0
