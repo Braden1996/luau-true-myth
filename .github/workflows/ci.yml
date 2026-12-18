@@ -22,11 +22,11 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: Braden1996/sergeant-releases/actions/setup@v0.24.0
+      - uses: Braden1996/sergeant-releases/actions/setup@v0.27.0
         with:
-          version: v0.18.3
+          version: v0.27.0
           seal-sysctl: "true"
-      - uses: Braden1996/sergeant-releases/actions/setup-luau@v0.24.0
+      - uses: Braden1996/sergeant-releases/actions/setup-luau@v0.27.0
         with:
           woof-version: v0.3.5
           luau-ast: "true"
@@ -36,8 +36,12 @@ jobs:
         with:
           cache: false
       - run: lune setup
-      - name: Fetch pinned Sergeant npm tarballs
-        run: |
-          mkdir -p ../sergeant/dist/npm
-          npm pack --pack-destination ../sergeant/dist/npm @sgt-build/tsconfig@0.15.0 @sgt-build/oxlint-config@0.15.0
-      - uses: Braden1996/sergeant-releases/actions/ci@v0.24.0
+      - uses: Braden1996/sergeant-releases/actions/ci@v0.27.0
+        with:
+          build: "false"
+      - name: Build the workspace with Sergeant
+        timeout-minutes: 15
+        # Sergeant 0.27.0 counts shared RSS once per Linux thread during Astro builds.
+        env:
+          SGT_CHILD_MEMORY_LIMIT: "off"
+        run: /usr/bin/time -f "Peak RSS %M KiB" sgt --no-daemon build
