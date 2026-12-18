@@ -1,4 +1,4 @@
--- luau-true-myth 0.2.0: Maybe, Result and Task for Lua 5.1 (World of Warcraft addons).
+-- luau-true-myth 0.2.1: Maybe, Result and Task for Lua 5.1 (World of Warcraft addons).
 -- https://github.com/Braden1996/luau-true-myth - generated from the Luau sources by Sergeant; do not edit.
 -- Listed in a .toc it stores the library as `ns.TrueMyth`; loaded any other way it returns it.
 --
@@ -1375,7 +1375,7 @@ do
             local Toolbelt = __DARKLUA_BUNDLE_MODULES.g()
 
             return {
-                version = '0.2.0',
+                version = '0.2.1',
                 Delay = Delay,
                 Exhaustive = Exhaustive,
                 Maybe = Maybe,

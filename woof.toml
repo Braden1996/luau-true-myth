@@ -1,6 +1,6 @@
 [package]
 name = "luau-true-myth"
-version = "0.2.0"
+version = "0.2.1"
 kind = "library"
 target = "luau"
 entry = "packages/libraries/luau/pure/true-myth/src/TrueMyth.luau"

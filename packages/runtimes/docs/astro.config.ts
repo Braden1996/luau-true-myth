@@ -1,7 +1,7 @@
 import starlight from "@astrojs/starlight";
 import type { AstroUserConfig } from "astro";
 import { defineConfig } from "astro/config";
-import starlightLuau from "starlight-luau";
+import { starlightLuau } from "starlight-luau";
 
 import { projectDocs } from "./scripts/sync-docs.ts";
 import { API_MODULES, PROSE_DIRECTORY, SOURCE_DIRECTORY, SPEC_PATTERN } from "./src/lib/api-reference.ts";

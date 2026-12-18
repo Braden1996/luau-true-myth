@@ -82,7 +82,7 @@ The library is the `src/` folder: Luau modules with no dependencies.
 
 ```toml
 [dependencies]
-truemyth = { github = "Braden1996/luau-true-myth", tag = "v0.2.0", asset = "luau-true-myth-0.2.0.zip", subpath = "src" }
+truemyth = { github = "Braden1996/luau-true-myth", tag = "v0.2.1", asset = "luau-true-myth-0.2.1.zip", subpath = "src" }
 ```
 
 Then require modules directly via `@truemyth`:
