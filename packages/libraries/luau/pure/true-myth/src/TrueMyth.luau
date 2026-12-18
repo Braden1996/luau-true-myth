@@ -22,7 +22,7 @@ export type RetryOptions<E> = Task.RetryOptions<E>
 export type Strategy = Delay.Strategy
 
 return {
-	version = "0.2.0",
+	version = "0.2.1",
 	Delay = Delay,
 	Exhaustive = Exhaustive,
 	Maybe = Maybe,

@@ -5,6 +5,12 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-18
+
+### Changed
+
+- Build the library and documentation with Woof 0.3.6 and Sergeant 0.27.1. Linux builds use the default memory limit.
+
 ## [0.2.0] - 2026-11-27
 
 ### Added
@@ -47,6 +53,7 @@ All notable changes to this project are documented here. The format follows
 - The strict Luau guide, a design document, CI, a tag-triggered release with checksums,
   Dependabot for actions, and VS Code and Zed settings.
 
-[Unreleased]: https://github.com/Braden1996/luau-true-myth/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/Braden1996/luau-true-myth/compare/v0.2.1...HEAD
+[0.2.1]: https://github.com/Braden1996/luau-true-myth/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/Braden1996/luau-true-myth/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/Braden1996/luau-true-myth/releases/tag/v0.1.0

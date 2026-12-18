@@ -13,8 +13,8 @@
       "@types/bun": "1.4.4",
       "@types/node": "26.6.6",
       "astro": "7.4.12",
-      "luau-web-checker": "https://github.com/Braden1996/luau-web-checker/releases/download/v0.4.0/luau-web-checker-0.4.0.tgz",
-      "starlight-luau": "0.3.0"
+      "luau-web-checker": "https://github.com/Braden1996/luau-web-checker/releases/download/v0.4.1/luau-web-checker-0.4.1.tgz",
+      "starlight-luau": "0.3.1"
     }
   },
   "devDependencies": {
