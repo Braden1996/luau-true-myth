@@ -45,6 +45,9 @@ jobs:
       - run: sgt --no-daemon install --frozen
       - id: deploy
         uses: Braden1996/sergeant-releases/actions/deploy-astro-pages@v0.27.0
+        # Sergeant 0.27.0 counts shared RSS once per Linux thread during Astro builds.
+        env:
+          SGT_CHILD_MEMORY_LIMIT: "off"
         with:
           unit: "@luau-true-myth/docs"
           deploy: "true"
