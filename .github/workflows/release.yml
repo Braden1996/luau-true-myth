@@ -26,11 +26,11 @@ jobs:
         run: |
           git merge-base --is-ancestor "$GITHUB_SHA" origin/main
           grep -Fq "version = \"${TAG#v}\"" packages/libraries/luau/pure/true-myth/src/TrueMyth.luau
-      - uses: Braden1996/sergeant-releases/actions/setup@v0.24.0
+      - uses: Braden1996/sergeant-releases/actions/setup@v0.27.0
         with:
-          version: v0.18.3
+          version: v0.27.0
           seal-sysctl: "true"
-      - uses: Braden1996/sergeant-releases/actions/setup-luau@v0.24.0
+      - uses: Braden1996/sergeant-releases/actions/setup-luau@v0.27.0
         with:
           woof-version: v0.3.5
           luau-ast: "true"
@@ -40,11 +40,7 @@ jobs:
         with:
           cache: false
       - run: lune setup
-      - name: Fetch pinned Sergeant npm tarballs
-        run: |
-          mkdir -p ../sergeant/dist/npm
-          npm pack --pack-destination ../sergeant/dist/npm @sgt-build/tsconfig@0.15.0 @sgt-build/oxlint-config@0.15.0
-      - uses: Braden1996/sergeant-releases/actions/ci@v0.24.0
+      - uses: Braden1996/sergeant-releases/actions/ci@v0.27.0
 
   publish:
     needs: verify
@@ -57,9 +53,9 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: Braden1996/sergeant-releases/actions/setup-luau@v0.24.0
+      - uses: Braden1996/sergeant-releases/actions/setup-luau@v0.27.0
         with:
           woof-version: v0.3.5
-      - uses: Braden1996/sergeant-releases/actions/release-woof@v0.24.0
+      - uses: Braden1996/sergeant-releases/actions/release-woof@v0.27.0
         with:
           extra-artifacts: dist/TrueMyth.lua

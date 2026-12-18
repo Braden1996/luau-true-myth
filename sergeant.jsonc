@@ -34,10 +34,10 @@
         "docs/api/**/*.md",
         "packages/libraries/luau/pure/true-myth/src/*.luau",
         "packages/runtimes/docs/src/lib/api-reference.ts",
-        "tests/docs/check-api-reference.ts",
+        "packages/runtimes/docs/scripts/check-api-reference.effect.ts",
       ],
       "tools": ["bun"],
-      "run": ["bun", "tests/docs/check-api-reference.ts"],
+      "run": ["bun", "packages/runtimes/docs/scripts/check-api-reference.effect.ts"],
     },
     "strict-lint": {
       "description": "Enforce Luau source conventions",

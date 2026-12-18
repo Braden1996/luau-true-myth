@@ -1,12 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
-import {
-  API_MODULES,
-  PROSE_DIRECTORY,
-  docsPath,
-  SOURCE_DIRECTORY,
-} from "../../packages/runtimes/docs/src/lib/api-reference.ts";
+import { API_MODULES, PROSE_DIRECTORY, docsPath, SOURCE_DIRECTORY } from "../src/lib/api-reference.ts";
 
 function publicFunctions(module: string): readonly string[] {
   const source = readFileSync(join(docsPath(SOURCE_DIRECTORY), `${module}.luau`), "utf8");
