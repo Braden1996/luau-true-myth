@@ -30,7 +30,7 @@ jobs:
         with:
           woof-version: v0.3.6
           luau-ast: "true"
-      - uses: jdx/mise-action@d5574b52816a478f9d4e6529a3f6ff17a8a36785 # v5.2.8
+      - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
         env:
           MISE_DISABLE_TOOLS: http:sgt,http:woof
         with:
