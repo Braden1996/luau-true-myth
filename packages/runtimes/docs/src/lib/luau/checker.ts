@@ -9,7 +9,7 @@ import { Checker } from "luau-web-checker";
 import { docsPath, SOURCE_DIRECTORY } from "../api-reference.ts";
 
 /** Where the examples find the library, as in the install guide. */
-export const LIBRARY = "vendor/luau-true-myth/src";
+const LIBRARY = "vendor/luau-true-myth/src";
 
 /**
  * Hidden code before every checked block: the library's modules, as the tour introduces them, and the quest log the
