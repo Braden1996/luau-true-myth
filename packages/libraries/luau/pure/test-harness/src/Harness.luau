@@ -21,13 +21,6 @@ export type SpecModule<Lib> = {
 
 export type Report = { passed: number, failed: { string } }
 
-export type FakeClock = {
-	schedule: (seconds: number, callback: () -> ()) -> (),
-	advance: (seconds: number) -> (),
-	now: () -> number,
-	pending: () -> number,
-}
-
 local function uncheckedFields(value: unknown): { [any]: any }
 	return value :: any
 end
@@ -129,46 +122,6 @@ function Harness.spec<Lib>(source: Lib, suite: (lib: Lib, t: T) -> ()): SpecModu
 	return {
 		tests = cases,
 		suite = suite,
-	}
-end
-
-function Harness.fakeClock(): FakeClock
-	type Entry = { at: number, order: number, callback: () -> () }
-	local now = 0
-	local order = 0
-	local queue: { Entry } = {}
-	return {
-		schedule = function(seconds: number, callback: () -> ())
-			order += 1
-			table.insert(queue, { at = now + seconds, order = order, callback = callback })
-		end,
-		advance = function(seconds: number)
-			local target = now + seconds
-			while true do
-				local nextIndex: number? = nil
-				for index, entry in ipairs(queue) do
-					if entry.at <= target then
-						local best = if nextIndex then queue[nextIndex] else nil
-						if best == nil or entry.at < best.at or (entry.at == best.at and entry.order < best.order) then
-							nextIndex = index
-						end
-					end
-				end
-				if nextIndex == nil then
-					break
-				end
-				local entry = table.remove(queue, nextIndex) :: Entry
-				now = entry.at
-				entry.callback()
-			end
-			now = target
-		end,
-		now = function(): number
-			return now
-		end,
-		pending = function(): number
-			return #queue
-		end,
 	}
 end
 

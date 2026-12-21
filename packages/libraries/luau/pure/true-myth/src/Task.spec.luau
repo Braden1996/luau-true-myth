@@ -6,6 +6,37 @@ type Lib = typeof(Types)
 type Task<T, E> = Types.Task<T, E>
 type Result<T, E> = Types.Result<T, E>
 
+type FakeClock = {
+	schedule: Types.Schedule,
+	advance: (seconds: number) -> (),
+}
+
+local function fakeClock(): FakeClock
+	type Entry = { at: number, callback: () -> () }
+	local now = 0
+	local queue: { Entry } = {}
+	return {
+		schedule = function(seconds: number, callback: () -> ())
+			local at = now + seconds
+			local index = #queue + 1
+			while index > 1 and queue[index - 1].at > at do
+				index -= 1
+			end
+			table.insert(queue, index, { at = at, callback = callback })
+		end,
+		advance = function(seconds: number)
+			local target = now + seconds
+			while queue[1] and queue[1].at <= target do
+				local entry = queue[1]
+				table.remove(queue, 1)
+				now = entry.at
+				entry.callback()
+			end
+			now = target
+		end,
+	}
+end
+
 return Harness.spec(Types, function(lib: Lib, t: Harness.T)
 	local Task, Result, Delay = lib.Task, lib.Result, lib.Delay
 
@@ -242,7 +273,7 @@ return Harness.spec(Types, function(lib: Lib, t: Harness.T)
 	end)
 
 	t.test("timer and timeout use the injected schedule", function()
-		local clock = Harness.fakeClock()
+		local clock = fakeClock()
 		local timer = Task.timer(2, clock.schedule)
 		clock.advance(1)
 		t.equal(Task.isPending(timer), true)
@@ -274,7 +305,7 @@ return Harness.spec(Types, function(lib: Lib, t: Harness.T)
 	end)
 
 	t.test("withRetries gives up when the strategy runs out", function()
-		local clock = Harness.fakeClock()
+		local clock = fakeClock()
 		local task = Task.withRetries(function(status: Types.RetryStatus): Task<string, string>
 			return Task.reject("fail " .. status.count)
 		end, { strategy = Delay.take(Delay.exponential(), 2), schedule = clock.schedule })
