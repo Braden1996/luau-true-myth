@@ -10,10 +10,10 @@
     ],
     "catalog": {
       "@astrojs/check": "0.9.12",
-      "@astrojs/starlight": "0.43.1",
-      "@types/bun": "1.4.4",
-      "@types/node": "26.6.6",
-      "astro": "7.4.12",
+      "@astrojs/starlight": "0.43.3",
+      "@types/bun": "1.5.0",
+      "@types/node": "26.6.12",
+      "astro": "7.5.2",
       "luau-web-checker": "https://github.com/Braden1996/luau-web-checker/releases/download/v0.4.2/luau-web-checker-0.4.2.tgz",
       "starlight-luau": "0.3.2"
     }
@@ -22,9 +22,9 @@
     "@sgt-build/oxlint-config": "0.34.1",
     "@sgt-build/tsconfig": "0.34.1",
     "@sgt-build/syncpack-config": "0.34.1",
-    "oxlint": "1.93.0",
-    "oxlint-tsgolint": "7.0.2007",
-    "syncpack": "15.5.0",
+    "oxlint": "1.98.0",
+    "oxlint-tsgolint": "7.1.2000",
+    "syncpack": "15.6.0",
     "typescript": "6.0.3"
   }
 }
