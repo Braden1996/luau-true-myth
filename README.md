@@ -55,7 +55,7 @@ found.value = nil                       -- error: Property value of table 'Ok<Qu
 - [Guide](#guide)
 - [API](#api)
 - [Design and differences from true-myth](#design-and-differences-from-true-myth)
-- [Development](#development)
+- [Contributing](#contributing)
 - [Credits and licence](#credits-and-licence)
 
 ## Why
@@ -82,7 +82,7 @@ The library is the `src/` folder: Luau modules with no dependencies.
 
 ```toml
 [dependencies]
-truemyth = { github = "Braden1996/luau-true-myth", tag = "v0.2.1", asset = "luau-true-myth-0.2.1.zip", subpath = "src" }
+truemyth = { github = "Braden1996/luau-true-myth", tag = "v0.2.2", asset = "luau-true-myth-0.2.2.zip", subpath = "src" }
 ```
 
 Then require modules directly via `@truemyth`:

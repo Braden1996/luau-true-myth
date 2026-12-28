@@ -12,7 +12,7 @@ local TAGGED_RENDERINGS: { TaggedRendering } = {
 }
 
 local function uncheckedRawField(record: unknown, field: string): unknown
-	return rawget(record :: any, field)
+	return rawget(record :: { [string]: unknown }, field)
 end
 
 local function tagOf(value: unknown): unknown

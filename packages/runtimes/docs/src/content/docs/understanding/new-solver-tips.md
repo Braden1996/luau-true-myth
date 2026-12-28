@@ -41,5 +41,5 @@ local deferred = Task.withResolvers() :: Task.Deferred<number, string>
 
 Functions such as `Result.map` take the result's whole type `R` and read its payloads with `OkOf<R>` and
 `ErrOf<R>`. On the new solver, the obvious signature `map<T, U, E>(r: Result<T, E>, f: (T) -> U)` rejects every
-annotated callback. The [design notes](../../project/design/#whole-type-generics-with-type-functions) explain why,
-and the [strict Luau guide](../../project/strict-luau-guide/#solver-findings) lists every solver finding.
+annotated callback. The [design notes](https://braden1996.github.io/luau-true-myth/project/design/#whole-type-generics-with-type-functions) explain why,
+and the [strict Luau guide](https://braden1996.github.io/luau-true-myth/project/strict-luau-guide/#solver-findings) lists every solver finding.

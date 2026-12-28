@@ -41,8 +41,8 @@ export type Matcher<T, E, A> = { read Ok: (value: T) -> A, read Err: (error: E) 
 
 local Result = {}
 
-local function uncheckedView(result: unknown): Result<any, any>
-	return result :: any
+local function uncheckedView(result: unknown): Result<unknown, unknown>
+	return result :: Result<unknown, unknown>
 end
 
 function Result.ok<T>(value: T): Ok<T>
@@ -62,7 +62,7 @@ function Result.isErr<T, E>(result: Result<T, E>): boolean
 end
 
 function Result.map<R, U>(result: R, f: (value: OkOf<R>) -> U): Result<U, ErrOf<R>>
-	local r = uncheckedView(result)
+	local r = uncheckedView(result) :: Result<OkOf<R>, ErrOf<R>>
 	if r.kind == "Ok" then
 		return Result.ok(f(r.value))
 	end
@@ -70,7 +70,7 @@ function Result.map<R, U>(result: R, f: (value: OkOf<R>) -> U): Result<U, ErrOf<
 end
 
 function Result.mapErr<R, F>(result: R, f: (error: ErrOf<R>) -> F): Result<OkOf<R>, F>
-	local r = uncheckedView(result)
+	local r = uncheckedView(result) :: Result<OkOf<R>, ErrOf<R>>
 	if r.kind == "Err" then
 		return Result.err(f(r.error))
 	end
@@ -78,7 +78,7 @@ function Result.mapErr<R, F>(result: R, f: (error: ErrOf<R>) -> F): Result<OkOf<
 end
 
 function Result.mapOr<R, U>(result: R, default: U, f: (value: OkOf<R>) -> U): U
-	local r = uncheckedView(result)
+	local r = uncheckedView(result) :: Result<OkOf<R>, ErrOf<R>>
 	if r.kind == "Ok" then
 		return f(r.value)
 	end
@@ -86,7 +86,7 @@ function Result.mapOr<R, U>(result: R, default: U, f: (value: OkOf<R>) -> U): U
 end
 
 function Result.mapOrElse<R, U>(result: R, orElse: (error: ErrOf<R>) -> U, f: (value: OkOf<R>) -> U): U
-	local r = uncheckedView(result)
+	local r = uncheckedView(result) :: Result<OkOf<R>, ErrOf<R>>
 	if r.kind == "Ok" then
 		return f(r.value)
 	end
@@ -94,7 +94,7 @@ function Result.mapOrElse<R, U>(result: R, orElse: (error: ErrOf<R>) -> U, f: (v
 end
 
 function Result.match<R, A>(result: R, matcher: Matcher<OkOf<R>, ErrOf<R>, A>): A
-	local r = uncheckedView(result)
+	local r = uncheckedView(result) :: Result<OkOf<R>, ErrOf<R>>
 	if r.kind == "Ok" then
 		return matcher.Ok(r.value)
 	end
@@ -102,39 +102,39 @@ function Result.match<R, A>(result: R, matcher: Matcher<OkOf<R>, ErrOf<R>, A>): 
 end
 
 function Result.andThen<R, S>(result: R, f: (value: OkOf<R>) -> S): Result<OkOf<S>, ErrOf<R> | ErrOf<S>>
-	local r = uncheckedView(result)
+	local r = uncheckedView(result) :: Result<OkOf<R>, ErrOf<R>>
 	if r.kind == "Ok" then
-		return uncheckedView(f(r.value))
+		return uncheckedView(f(r.value)) :: Result<OkOf<S>, ErrOf<S>>
 	end
 	return r
 end
 
 function Result.and_<R, S>(result: R, other: S): Result<OkOf<S>, ErrOf<R> | ErrOf<S>>
-	local r = uncheckedView(result)
+	local r = uncheckedView(result) :: Result<OkOf<R>, ErrOf<R>>
 	if r.kind == "Ok" then
-		return uncheckedView(other)
+		return uncheckedView(other) :: Result<OkOf<S>, ErrOf<S>>
 	end
 	return r
 end
 
 function Result.or_<R, S>(result: R, other: S): Result<OkOf<R> | OkOf<S>, ErrOf<S>>
-	local r = uncheckedView(result)
+	local r = uncheckedView(result) :: Result<OkOf<R>, ErrOf<R>>
 	if r.kind == "Ok" then
 		return r
 	end
-	return uncheckedView(other)
+	return uncheckedView(other) :: Result<OkOf<S>, ErrOf<S>>
 end
 
 function Result.orElse<R, S>(result: R, f: (error: ErrOf<R>) -> S): Result<OkOf<R> | OkOf<S>, ErrOf<S>>
-	local r = uncheckedView(result)
+	local r = uncheckedView(result) :: Result<OkOf<R>, ErrOf<R>>
 	if r.kind == "Ok" then
 		return r
 	end
-	return uncheckedView(f(r.error))
+	return uncheckedView(f(r.error)) :: Result<OkOf<S>, ErrOf<S>>
 end
 
 function Result.unwrapOr<R>(result: R, default: OkOf<R>): OkOf<R>
-	local r = uncheckedView(result)
+	local r = uncheckedView(result) :: Result<OkOf<R>, ErrOf<R>>
 	if r.kind == "Ok" then
 		return r.value
 	end
@@ -142,7 +142,7 @@ function Result.unwrapOr<R>(result: R, default: OkOf<R>): OkOf<R>
 end
 
 function Result.unwrapOrElse<R>(result: R, f: (error: ErrOf<R>) -> OkOf<R>): OkOf<R>
-	local r = uncheckedView(result)
+	local r = uncheckedView(result) :: Result<OkOf<R>, ErrOf<R>>
 	if r.kind == "Ok" then
 		return r.value
 	end
@@ -150,9 +150,9 @@ function Result.unwrapOrElse<R>(result: R, f: (error: ErrOf<R>) -> OkOf<R>): OkO
 end
 
 function Result.flatten<R>(result: R): Result<OkOf<OkOf<R>>, ErrOf<R> | ErrOf<OkOf<R>>>
-	local r = uncheckedView(result)
+	local r = uncheckedView(result) :: Result<OkOf<R>, ErrOf<R>>
 	if r.kind == "Ok" then
-		return uncheckedView(r.value)
+		return uncheckedView(r.value) :: Result<OkOf<OkOf<R>>, ErrOf<OkOf<R>>>
 	end
 	return r
 end
@@ -171,7 +171,7 @@ function Result.toString<T, E>(result: Result<T, E>): string
 end
 
 function Result.inspect<R>(result: R, f: (value: OkOf<R>) -> ()): R
-	local r = uncheckedView(result)
+	local r = uncheckedView(result) :: Result<OkOf<R>, ErrOf<R>>
 	if r.kind == "Ok" then
 		f(r.value)
 	end
@@ -179,7 +179,7 @@ function Result.inspect<R>(result: R, f: (value: OkOf<R>) -> ()): R
 end
 
 function Result.inspectErr<R>(result: R, f: (error: ErrOf<R>) -> ()): R
-	local r = uncheckedView(result)
+	local r = uncheckedView(result) :: Result<OkOf<R>, ErrOf<R>>
 	if r.kind == "Err" then
 		f(r.error)
 	end
@@ -187,37 +187,37 @@ function Result.inspectErr<R>(result: R, f: (error: ErrOf<R>) -> ()): R
 end
 
 function Result.all<R>(results: { R }): Result<{ OkOf<R> }, ErrOf<R>>
-	local values: { any } = {}
+	local values: { OkOf<R> } = {}
 	for _, result in ipairs(results) do
-		local r = uncheckedView(result)
+		local r = uncheckedView(result) :: Result<OkOf<R>, ErrOf<R>>
 		if r.kind == "Err" then
 			return r
 		end
-		table.insert(values, r.value)
+		(table.insert :: ({ OkOf<R> }, OkOf<R>) -> ())(values, r.value)
 	end
 	return Result.ok(values)
 end
 
 function Result.any<R>(results: { R }): Result<OkOf<R>, { ErrOf<R> }>
-	local errors: { any } = {}
+	local errors: { ErrOf<R> } = {}
 	for _, result in ipairs(results) do
-		local r = uncheckedView(result)
+		local r = uncheckedView(result) :: Result<OkOf<R>, ErrOf<R>>
 		if r.kind == "Ok" then
 			return r
 		end
-		table.insert(errors, r.error)
+		(table.insert :: ({ ErrOf<R> }, ErrOf<R>) -> ())(errors, r.error)
 	end
 	return Result.err(errors)
 end
 
 function Result.partition<R>(results: { R }): ({ OkOf<R> }, { ErrOf<R> })
-	local values: { any }, errors: { any } = {}, {}
+	local values: { OkOf<R> }, errors: { ErrOf<R> } = {}, {}
 	for _, result in ipairs(results) do
-		local r = uncheckedView(result)
+		local r = uncheckedView(result) :: Result<OkOf<R>, ErrOf<R>>
 		if r.kind == "Ok" then
-			table.insert(values, r.value)
+			(table.insert :: ({ OkOf<R> }, OkOf<R>) -> ())(values, r.value)
 		else
-			table.insert(errors, r.error)
+			(table.insert :: ({ ErrOf<R> }, ErrOf<R>) -> ())(errors, r.error)
 		end
 	end
 	return values, errors

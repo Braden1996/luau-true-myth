@@ -75,8 +75,8 @@ puts the missing case back in the type.
 - **At the edges.** Wrap values that may be missing where they enter your code: a lookup in a table, an API that
   can return `nil`, an optional saved setting. Inside, pass plain values around.
 - **For "might not exist", not for "went wrong".** If you want to know _why_ something is missing, use a
-  [Result](../result/) with a typed error instead.
+  [Result](https://braden1996.github.io/luau-true-myth/understanding/result/) with a typed error instead.
 - **Not for on/off flags.** A `Maybe<boolean>` has three states and reads badly. Use a boolean, or a union of
   string tags such as `"enabled" | "disabled" | "unset"`.
 
-See the [Maybe API](../../api/maybe/) for every function.
+See the [Maybe API](https://braden1996.github.io/luau-true-myth/api/maybe/) for every function.

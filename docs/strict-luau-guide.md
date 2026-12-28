@@ -27,7 +27,7 @@ Rules marked **5.1** matter only for code that ships to Lua 5.1.
 - [11. Modules, classes and dependencies](#11-modules-classes-and-dependencies)
 - [12. Lua 5.1 targets](#12-lua-51-targets)
 - [13. Tests](#13-tests)
-- [14. Documentation comments](#14-documentation-comments)
+- [14. Names and tests instead of comments](#14-names-and-tests-instead-of-comments)
 - [15. CI gates](#15-ci-gates)
 - [Solver findings](#solver-findings)
 

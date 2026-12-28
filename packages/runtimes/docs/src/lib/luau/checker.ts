@@ -23,7 +23,7 @@ export const PRELUDE = [
 
 let shared: Promise<Checker> | undefined;
 
-export function docsChecker(): Promise<Checker> {
+export async function docsChecker(): Promise<Checker> {
   shared ??= (async () => {
     const checker = await Checker.create({
       definitions: {
@@ -37,5 +37,6 @@ export function docsChecker(): Promise<Checker> {
     }
     return checker;
   })();
-  return shared;
+  const checker = await shared;
+  return checker;
 }

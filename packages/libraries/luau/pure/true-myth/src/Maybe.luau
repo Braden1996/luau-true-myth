@@ -60,12 +60,12 @@ local NOTHING: Nothing = { kind = "Nothing" }
 
 local Maybe = {}
 
-local function uncheckedJustOfNonNil(value: unknown): Just<any>
-	return { kind = "Just", value = value :: any }
+local function uncheckedJustOfNonNil(value: unknown): Just<unknown>
+	return { kind = "Just", value = value }
 end
 
-local function uncheckedView(maybe: unknown): Maybe<any>
-	return maybe :: any
+local function uncheckedView(maybe: unknown): Maybe<unknown>
+	return maybe :: Maybe<unknown>
 end
 
 function Maybe.just<T>(value: T): Just<T>
@@ -83,7 +83,7 @@ function Maybe.of<T>(value: T): Maybe<NonNil<T>>
 	if value == nil then
 		return NOTHING
 	end
-	return uncheckedJustOfNonNil(value)
+	return uncheckedJustOfNonNil(value) :: Just<NonNil<T>>
 end
 
 function Maybe.isJust<T>(maybe: Maybe<T>): boolean
@@ -95,7 +95,7 @@ function Maybe.isNothing<T>(maybe: Maybe<T>): boolean
 end
 
 function Maybe.map<M, U>(maybe: M, f: (value: ValueOf<M>) -> U): Maybe<NonNil<U>>
-	local m = uncheckedView(maybe)
+	local m = uncheckedView(maybe) :: Maybe<ValueOf<M>>
 	if m.kind == "Just" then
 		return Maybe.of(f(m.value))
 	end
@@ -103,7 +103,7 @@ function Maybe.map<M, U>(maybe: M, f: (value: ValueOf<M>) -> U): Maybe<NonNil<U>
 end
 
 function Maybe.mapOr<M, U>(maybe: M, default: U, f: (value: ValueOf<M>) -> U): U
-	local m = uncheckedView(maybe)
+	local m = uncheckedView(maybe) :: Maybe<ValueOf<M>>
 	if m.kind == "Just" then
 		return f(m.value)
 	end
@@ -111,7 +111,7 @@ function Maybe.mapOr<M, U>(maybe: M, default: U, f: (value: ValueOf<M>) -> U): U
 end
 
 function Maybe.mapOrElse<M, U>(maybe: M, orElse: () -> U, f: (value: ValueOf<M>) -> U): U
-	local m = uncheckedView(maybe)
+	local m = uncheckedView(maybe) :: Maybe<ValueOf<M>>
 	if m.kind == "Just" then
 		return f(m.value)
 	end
@@ -119,7 +119,7 @@ function Maybe.mapOrElse<M, U>(maybe: M, orElse: () -> U, f: (value: ValueOf<M>)
 end
 
 function Maybe.match<M, A>(maybe: M, matcher: Matcher<ValueOf<M>, A>): A
-	local m = uncheckedView(maybe)
+	local m = uncheckedView(maybe) :: Maybe<ValueOf<M>>
 	if m.kind == "Just" then
 		return matcher.Just(m.value)
 	end
@@ -127,38 +127,38 @@ function Maybe.match<M, A>(maybe: M, matcher: Matcher<ValueOf<M>, A>): A
 end
 
 function Maybe.andThen<M, N>(maybe: M, f: (value: ValueOf<M>) -> N): Maybe<ValueOf<N>>
-	local m = uncheckedView(maybe)
+	local m = uncheckedView(maybe) :: Maybe<ValueOf<M>>
 	if m.kind == "Just" then
-		return uncheckedView(f(m.value))
+		return uncheckedView(f(m.value)) :: Maybe<ValueOf<N>>
 	end
 	return NOTHING
 end
 
 function Maybe.and_<M, N>(maybe: M, other: N): Maybe<ValueOf<N>>
 	if uncheckedView(maybe).kind == "Just" then
-		return uncheckedView(other)
+		return uncheckedView(other) :: Maybe<ValueOf<N>>
 	end
 	return NOTHING
 end
 
 function Maybe.or_<M, N>(maybe: M, other: N): Maybe<ValueOf<M> | ValueOf<N>>
-	local m = uncheckedView(maybe)
+	local m = uncheckedView(maybe) :: Maybe<ValueOf<M>>
 	if m.kind == "Just" then
 		return m
 	end
-	return uncheckedView(other)
+	return uncheckedView(other) :: Maybe<ValueOf<N>>
 end
 
 function Maybe.orElse<M, N>(maybe: M, f: () -> N): Maybe<ValueOf<M> | ValueOf<N>>
-	local m = uncheckedView(maybe)
+	local m = uncheckedView(maybe) :: Maybe<ValueOf<M>>
 	if m.kind == "Just" then
 		return m
 	end
-	return uncheckedView(f())
+	return uncheckedView(f()) :: Maybe<ValueOf<N>>
 end
 
 function Maybe.unwrapOr<M>(maybe: M, default: ValueOf<M>): ValueOf<M>
-	local m = uncheckedView(maybe)
+	local m = uncheckedView(maybe) :: Maybe<ValueOf<M>>
 	if m.kind == "Just" then
 		return m.value
 	end
@@ -166,7 +166,7 @@ function Maybe.unwrapOr<M>(maybe: M, default: ValueOf<M>): ValueOf<M>
 end
 
 function Maybe.unwrapOrElse<M>(maybe: M, f: () -> ValueOf<M>): ValueOf<M>
-	local m = uncheckedView(maybe)
+	local m = uncheckedView(maybe) :: Maybe<ValueOf<M>>
 	if m.kind == "Just" then
 		return m.value
 	end
@@ -174,15 +174,15 @@ function Maybe.unwrapOrElse<M>(maybe: M, f: () -> ValueOf<M>): ValueOf<M>
 end
 
 function Maybe.flatten<M>(maybe: M): Maybe<ValueOf<ValueOf<M>>>
-	local m = uncheckedView(maybe)
+	local m = uncheckedView(maybe) :: Maybe<ValueOf<M>>
 	if m.kind == "Just" then
-		return uncheckedView(m.value)
+		return uncheckedView(m.value) :: Maybe<ValueOf<ValueOf<M>>>
 	end
 	return NOTHING
 end
 
 function Maybe.filter<M>(maybe: M, predicate: (value: ValueOf<M>) -> boolean): Maybe<ValueOf<M>>
-	local m = uncheckedView(maybe)
+	local m = uncheckedView(maybe) :: Maybe<ValueOf<M>>
 	if m.kind == "Just" and predicate(m.value) then
 		return m
 	end
@@ -201,7 +201,7 @@ function Maybe.toString<T>(maybe: Maybe<T>): string
 end
 
 function Maybe.inspect<M>(maybe: M, f: (value: ValueOf<M>) -> ()): M
-	local m = uncheckedView(maybe)
+	local m = uncheckedView(maybe) :: Maybe<ValueOf<M>>
 	if m.kind == "Just" then
 		f(m.value)
 	end
@@ -230,23 +230,23 @@ function Maybe.get<K, V>(map: { [K]: V }, key: K): Maybe<V>
 end
 
 function Maybe.all<M>(maybes: { M }): Maybe<{ ValueOf<M> }>
-	local values: { any } = {}
+	local values: { ValueOf<M> } = {}
 	for _, maybe in ipairs(maybes) do
-		local m = uncheckedView(maybe)
+		local m = uncheckedView(maybe) :: Maybe<ValueOf<M>>
 		if m.kind == "Nothing" then
 			return NOTHING
 		end
-		table.insert(values, m.value)
+		(table.insert :: ({ ValueOf<M> }, ValueOf<M>) -> ())(values, m.value)
 	end
 	return Maybe.just(values)
 end
 
 function Maybe.values<M>(maybes: { M }): { ValueOf<M> }
-	local values: { any } = {}
+	local values: { ValueOf<M> } = {}
 	for _, maybe in ipairs(maybes) do
-		local m = uncheckedView(maybe)
+		local m = uncheckedView(maybe) :: Maybe<ValueOf<M>>
 		if m.kind == "Just" then
-			table.insert(values, m.value)
+			(table.insert :: ({ ValueOf<M> }, ValueOf<M>) -> ())(values, m.value)
 		end
 	end
 	return values

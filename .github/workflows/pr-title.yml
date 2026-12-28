@@ -12,6 +12,6 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
-      - uses: Braden1996/sergeant-releases/actions/pr-title@v0.29.1
+      - uses: Braden1996/sergeant-releases/actions/pr-title@539953271a8cb28e50e8303c4bb644a1407f8d19 # v0.34.1
         with:
           scopes: maybe,result,task,delay,toolbelt,exhaustive,bundle,tests,site,ci,docs,deps,deps-dev,repo

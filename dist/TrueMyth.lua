@@ -1,4 +1,4 @@
--- luau-true-myth 0.2.1: Maybe, Result and Task for Lua 5.1 (World of Warcraft addons).
+-- luau-true-myth 0.2.2: Maybe, Result and Task for Lua 5.1 (World of Warcraft addons).
 -- https://github.com/Braden1996/luau-true-myth - generated from the Luau sources by Sergeant; do not edit.
 -- Listed in a .toc it stores the library as `ns.TrueMyth`; loaded any other way it returns it.
 --
@@ -276,7 +276,7 @@ do
                     return NOTHING
                 end
 
-                return uncheckedJustOfNonNil(value)
+                return (uncheckedJustOfNonNil(value))
             end
             function Maybe.isJust(maybe)
                 return maybe.kind == 'Just'
@@ -285,7 +285,7 @@ do
                 return maybe.kind == 'Nothing'
             end
             function Maybe.map(maybe, f)
-                local m = uncheckedView(maybe)
+                local m = (uncheckedView(maybe))
 
                 if m.kind == 'Just' then
                     return Maybe.of(f(m.value))
@@ -294,7 +294,7 @@ do
                 return NOTHING
             end
             function Maybe.mapOr(maybe, default, f)
-                local m = uncheckedView(maybe)
+                local m = (uncheckedView(maybe))
 
                 if m.kind == 'Just' then
                     return f(m.value)
@@ -303,7 +303,7 @@ do
                 return default
             end
             function Maybe.mapOrElse(maybe, orElse, f)
-                local m = uncheckedView(maybe)
+                local m = (uncheckedView(maybe))
 
                 if m.kind == 'Just' then
                     return f(m.value)
@@ -312,7 +312,7 @@ do
                 return orElse()
             end
             function Maybe.match(maybe, matcher)
-                local m = uncheckedView(maybe)
+                local m = (uncheckedView(maybe))
 
                 if m.kind == 'Just' then
                     return matcher.Just(m.value)
@@ -321,41 +321,41 @@ do
                 return matcher.Nothing()
             end
             function Maybe.andThen(maybe, f)
-                local m = uncheckedView(maybe)
+                local m = (uncheckedView(maybe))
 
                 if m.kind == 'Just' then
-                    return uncheckedView(f(m.value))
+                    return (uncheckedView(f(m.value)))
                 end
 
                 return NOTHING
             end
             function Maybe.and_(maybe, other)
                 if uncheckedView(maybe).kind == 'Just' then
-                    return uncheckedView(other)
+                    return (uncheckedView(other))
                 end
 
                 return NOTHING
             end
             function Maybe.or_(maybe, other)
-                local m = uncheckedView(maybe)
+                local m = (uncheckedView(maybe))
 
                 if m.kind == 'Just' then
                     return m
                 end
 
-                return uncheckedView(other)
+                return (uncheckedView(other))
             end
             function Maybe.orElse(maybe, f)
-                local m = uncheckedView(maybe)
+                local m = (uncheckedView(maybe))
 
                 if m.kind == 'Just' then
                     return m
                 end
 
-                return uncheckedView(f())
+                return (uncheckedView(f()))
             end
             function Maybe.unwrapOr(maybe, default)
-                local m = uncheckedView(maybe)
+                local m = (uncheckedView(maybe))
 
                 if m.kind == 'Just' then
                     return m.value
@@ -364,7 +364,7 @@ do
                 return default
             end
             function Maybe.unwrapOrElse(maybe, f)
-                local m = uncheckedView(maybe)
+                local m = (uncheckedView(maybe))
 
                 if m.kind == 'Just' then
                     return m.value
@@ -373,16 +373,16 @@ do
                 return f()
             end
             function Maybe.flatten(maybe)
-                local m = uncheckedView(maybe)
+                local m = (uncheckedView(maybe))
 
                 if m.kind == 'Just' then
-                    return uncheckedView(m.value)
+                    return (uncheckedView(m.value))
                 end
 
                 return NOTHING
             end
             function Maybe.filter(maybe, predicate)
-                local m = uncheckedView(maybe)
+                local m = (uncheckedView(maybe))
 
                 if m.kind == 'Just' and predicate(m.value) then
                     return m
@@ -401,7 +401,7 @@ do
                 return Show.value(maybe)
             end
             function Maybe.inspect(maybe, f)
-                local m = uncheckedView(maybe)
+                local m = (uncheckedView(maybe))
 
                 if m.kind == 'Just' then
                     f(m.value)
@@ -431,13 +431,13 @@ do
                 local values = {}
 
                 for _, maybe in ipairs(maybes)do
-                    local m = uncheckedView(maybe)
+                    local m = (uncheckedView(maybe))
 
                     if m.kind == 'Nothing' then
                         return NOTHING
                     end
 
-                    table.insert(values, m.value)
+                    (table.insert)(values, m.value)
                 end
 
                 return Maybe.just(values)
@@ -446,10 +446,10 @@ do
                 local values = {}
 
                 for _, maybe in ipairs(maybes)do
-                    local m = uncheckedView(maybe)
+                    local m = (uncheckedView(maybe))
 
                     if m.kind == 'Just' then
-                        table.insert(values, m.value)
+                        (table.insert)(values, m.value)
                     end
                 end
 
@@ -505,7 +505,7 @@ do
                 return result.kind == 'Err'
             end
             function Result.map(result, f)
-                local r = uncheckedView(result)
+                local r = (uncheckedView(result))
 
                 if r.kind == 'Ok' then
                     return Result.ok(f(r.value))
@@ -514,7 +514,7 @@ do
                 return r
             end
             function Result.mapErr(result, f)
-                local r = uncheckedView(result)
+                local r = (uncheckedView(result))
 
                 if r.kind == 'Err' then
                     return Result.err(f(r.error))
@@ -523,7 +523,7 @@ do
                 return r
             end
             function Result.mapOr(result, default, f)
-                local r = uncheckedView(result)
+                local r = (uncheckedView(result))
 
                 if r.kind == 'Ok' then
                     return f(r.value)
@@ -532,7 +532,7 @@ do
                 return default
             end
             function Result.mapOrElse(result, orElse, f)
-                local r = uncheckedView(result)
+                local r = (uncheckedView(result))
 
                 if r.kind == 'Ok' then
                     return f(r.value)
@@ -541,7 +541,7 @@ do
                 return orElse(r.error)
             end
             function Result.match(result, matcher)
-                local r = uncheckedView(result)
+                local r = (uncheckedView(result))
 
                 if r.kind == 'Ok' then
                     return matcher.Ok(r.value)
@@ -550,43 +550,43 @@ do
                 return matcher.Err(r.error)
             end
             function Result.andThen(result, f)
-                local r = uncheckedView(result)
+                local r = (uncheckedView(result))
 
                 if r.kind == 'Ok' then
-                    return uncheckedView(f(r.value))
+                    return (uncheckedView(f(r.value)))
                 end
 
                 return r
             end
             function Result.and_(result, other)
-                local r = uncheckedView(result)
+                local r = (uncheckedView(result))
 
                 if r.kind == 'Ok' then
-                    return uncheckedView(other)
+                    return (uncheckedView(other))
                 end
 
                 return r
             end
             function Result.or_(result, other)
-                local r = uncheckedView(result)
+                local r = (uncheckedView(result))
 
                 if r.kind == 'Ok' then
                     return r
                 end
 
-                return uncheckedView(other)
+                return (uncheckedView(other))
             end
             function Result.orElse(result, f)
-                local r = uncheckedView(result)
+                local r = (uncheckedView(result))
 
                 if r.kind == 'Ok' then
                     return r
                 end
 
-                return uncheckedView(f(r.error))
+                return (uncheckedView(f(r.error)))
             end
             function Result.unwrapOr(result, default)
-                local r = uncheckedView(result)
+                local r = (uncheckedView(result))
 
                 if r.kind == 'Ok' then
                     return r.value
@@ -595,7 +595,7 @@ do
                 return default
             end
             function Result.unwrapOrElse(result, f)
-                local r = uncheckedView(result)
+                local r = (uncheckedView(result))
 
                 if r.kind == 'Ok' then
                     return r.value
@@ -604,10 +604,10 @@ do
                 return f(r.error)
             end
             function Result.flatten(result)
-                local r = uncheckedView(result)
+                local r = (uncheckedView(result))
 
                 if r.kind == 'Ok' then
-                    return uncheckedView(r.value)
+                    return (uncheckedView(r.value))
                 end
 
                 return r
@@ -625,7 +625,7 @@ do
                 return Show.value(result)
             end
             function Result.inspect(result, f)
-                local r = uncheckedView(result)
+                local r = (uncheckedView(result))
 
                 if r.kind == 'Ok' then
                     f(r.value)
@@ -634,7 +634,7 @@ do
                 return result
             end
             function Result.inspectErr(result, f)
-                local r = uncheckedView(result)
+                local r = (uncheckedView(result))
 
                 if r.kind == 'Err' then
                     f(r.error)
@@ -646,13 +646,13 @@ do
                 local values = {}
 
                 for _, result in ipairs(results)do
-                    local r = uncheckedView(result)
+                    local r = (uncheckedView(result))
 
                     if r.kind == 'Err' then
                         return r
                     end
 
-                    table.insert(values, r.value)
+                    (table.insert)(values, r.value)
                 end
 
                 return Result.ok(values)
@@ -661,13 +661,13 @@ do
                 local errors = {}
 
                 for _, result in ipairs(results)do
-                    local r = uncheckedView(result)
+                    local r = (uncheckedView(result))
 
                     if r.kind == 'Ok' then
                         return r
                     end
 
-                    table.insert(errors, r.error)
+                    (table.insert)(errors, r.error)
                 end
 
                 return Result.err(errors)
@@ -676,12 +676,12 @@ do
                 local values, errors = {}, {}
 
                 for _, result in ipairs(results)do
-                    local r = uncheckedView(result)
+                    local r = (uncheckedView(result))
 
                     if r.kind == 'Ok' then
-                        table.insert(values, r.value)
+                        (table.insert)(values, r.value)
                     else
-                        table.insert(errors, r.error)
+                        (table.insert)(errors, r.error)
                     end
                 end
 
@@ -742,9 +742,9 @@ do
             }
 
             local function uncheckedWeakKeyedThreads()
-                return (setmetatable({}, {
+                return setmetatable({}, {
                     __mode = 'k',
-                }))
+                })
             end
 
             local asyncThreads = uncheckedWeakKeyedThreads()
@@ -798,7 +798,7 @@ do
                     reason = reason,
                 })
             end
-            local function whenRecordSettles(task, callback)
+            local function uncheckedWhenRecordSettles(task, callback)
                 local inner = uncheckedRecordOf(task)
                 local state = inner.state
 
@@ -809,7 +809,7 @@ do
                 end
             end
             local function settleLike(source, target)
-                whenRecordSettles(source, function(result)
+                uncheckedWhenRecordSettles(source, function(result)
                     if result.kind == 'Ok' then
                         resolveRecord(target, result.value)
                     else
@@ -819,7 +819,7 @@ do
             end
 
             function Task.whenSettled(task, callback)
-                whenRecordSettles(task, callback)
+                uncheckedWhenRecordSettles(task, callback)
             end
             function Task.new(executor)
                 local task = newPendingRecord()
@@ -878,7 +878,7 @@ do
                     return nil
                 end
 
-                return toResult(state)
+                return (toResult(state))
             end
             function Task.isPending(task)
                 return task.state.kind == 'Pending'
@@ -892,7 +892,7 @@ do
             function Task.map(task, f)
                 local target = newPendingRecord()
 
-                whenRecordSettles(task, function(result)
+                Task.whenSettled(task, function(result)
                     if result.kind == 'Ok' then
                         resolveRecord(target, f(result.value))
                     else
@@ -905,7 +905,7 @@ do
             function Task.mapRejected(task, f)
                 local target = newPendingRecord()
 
-                whenRecordSettles(task, function(result)
+                Task.whenSettled(task, function(result)
                     if result.kind == 'Ok' then
                         resolveRecord(target, result.value)
                     else
@@ -918,7 +918,7 @@ do
             function Task.andThen(task, f)
                 local target = newPendingRecord()
 
-                whenRecordSettles(task, function(result)
+                Task.whenSettled(task, function(result)
                     if result.kind == 'Ok' then
                         settleLike(f(result.value), target)
                     else
@@ -931,7 +931,7 @@ do
             function Task.orElse(task, f)
                 local target = newPendingRecord()
 
-                whenRecordSettles(task, function(result)
+                Task.whenSettled(task, function(result)
                     if result.kind == 'Ok' then
                         resolveRecord(target, result.value)
                     else
@@ -944,7 +944,7 @@ do
             function Task.and_(task, other)
                 local target = newPendingRecord()
 
-                whenRecordSettles(task, function(result)
+                Task.whenSettled(task, function(result)
                     if result.kind == 'Ok' then
                         settleLike(other, target)
                     else
@@ -957,7 +957,7 @@ do
             function Task.or_(task, other)
                 local target = newPendingRecord()
 
-                whenRecordSettles(task, function(result)
+                Task.whenSettled(task, function(result)
                     if result.kind == 'Ok' then
                         resolveRecord(target, result.value)
                     else
@@ -970,7 +970,7 @@ do
             function Task.match(task, matcher)
                 local target = newPendingRecord()
 
-                whenRecordSettles(task, function(result)
+                Task.whenSettled(task, function(result)
                     if result.kind == 'Ok' then
                         resolveRecord(target, matcher.Resolved(result.value))
                     else
@@ -983,14 +983,14 @@ do
             function Task.toResult(task)
                 local target = newPendingRecord()
 
-                whenRecordSettles(task, function(result)
+                Task.whenSettled(task, function(result)
                     resolveRecord(target, result)
                 end)
 
                 return target
             end
             function Task.inspect(task, f)
-                whenRecordSettles(task, function(result)
+                Task.whenSettled(task, function(result)
                     if result.kind == 'Ok' then
                         f(result.value)
                     end
@@ -999,7 +999,7 @@ do
                 return task
             end
             function Task.inspectRejected(task, f)
-                whenRecordSettles(task, function(result)
+                Task.whenSettled(task, function(result)
                     if result.kind == 'Err' then
                         f(result.error)
                     end
@@ -1019,7 +1019,7 @@ do
                 end
 
                 for index, task in ipairs(tasks)do
-                    whenRecordSettles(task, function(result)
+                    Task.whenSettled(task, function(result)
                         if result.kind == 'Ok' then
                             values[index] = result.value
                             remaining = remaining - 1
@@ -1047,7 +1047,7 @@ do
                 end
 
                 for index, task in ipairs(tasks)do
-                    whenRecordSettles(task, function(result)
+                    Task.whenSettled(task, function(result)
                         results[index] = result
                         remaining = remaining - 1
 
@@ -1071,7 +1071,7 @@ do
                 end
 
                 for index, task in ipairs(tasks)do
-                    whenRecordSettles(task, function(result)
+                    Task.whenSettled(task, function(result)
                         if result.kind == 'Ok' then
                             resolveRecord(target, result.value)
                         else
@@ -1122,7 +1122,7 @@ do
                 local state = uncheckedRecordOf(task).state
 
                 if state.kind ~= 'Pending' then
-                    return toResult(state)
+                    return (toResult(state))
                 end
 
                 local thread = coroutine.running()
@@ -1133,7 +1133,7 @@ do
 
                 local settled = nil
 
-                whenRecordSettles(task, function(result)
+                Task.whenSettled(task, function(result)
                     settled = result
 
                     local ok, raised = coroutine.resume(thread)
@@ -1178,18 +1178,6 @@ do
                 return target
             end
 
-            local function delayBeforeNextAttempt(
-                reason,
-                status,
-                strategy,
-                shouldRetry
-            )
-                if shouldRetry ~= nil and not shouldRetry(reason, status) then
-                    return nil
-                end
-
-                return strategy()
-            end
             local function waitThen(seconds, schedule, continue)
                 if seconds <= 0 then
                     continue()
@@ -1226,22 +1214,29 @@ do
 
                     rejectRecord(target, failed)
                 end
+                local function delayBeforeNextAttempt(reason, status)
+                    if shouldRetry ~= nil and not shouldRetry(reason, status) then
+                        return nil
+                    end
+
+                    return strategy()
+                end
                 local function attempt(count)
                     local status = {
                         count = count,
                         elapsed = elapsed,
                     }
 
-                    whenRecordSettles(retryable(status), function(result)
+                    Task.whenSettled(retryable(status), function(result)
                         if result.kind == 'Ok' then
                             resolveRecord(target, result.value)
 
                             return
                         end
 
-                        table.insert(rejections, result.error)
+                        (table.insert)(rejections, result.error)
 
-                        local delay = delayBeforeNextAttempt(result.error, status, strategy, shouldRetry)
+                        local delay = delayBeforeNextAttempt(result.error, status)
 
                         if delay == nil then
                             giveUp(count + 1)
@@ -1292,7 +1287,7 @@ do
             end
 
             function Toolbelt.toMaybe(result)
-                local r = uncheckedResult(result)
+                local r = (uncheckedResult(result))
 
                 if r.kind == 'Ok' then
                     return Maybe.just(r.value)
@@ -1301,7 +1296,7 @@ do
                 return Maybe.nothing()
             end
             function Toolbelt.toOkOrErr(maybe, error)
-                local m = uncheckedMaybe(maybe)
+                local m = (uncheckedMaybe(maybe))
 
                 if m.kind == 'Just' then
                     return Result.ok(m.value)
@@ -1310,7 +1305,7 @@ do
                 return Result.err(error)
             end
             function Toolbelt.toOkOrElseErr(maybe, f)
-                local m = uncheckedMaybe(maybe)
+                local m = (uncheckedMaybe(maybe))
 
                 if m.kind == 'Just' then
                     return Result.ok(m.value)
@@ -1319,13 +1314,13 @@ do
                 return Result.err(f())
             end
             function Toolbelt.transposeResult(result)
-                local r = uncheckedResult(result)
+                local r = (uncheckedResult(result))
 
                 if r.kind == 'Err' then
                     return Maybe.just(r)
                 end
 
-                local m = uncheckedMaybe(r.value)
+                local m = (uncheckedMaybe(r.value))
 
                 if m.kind == 'Just' then
                     return Maybe.just(Result.ok(m.value))
@@ -1334,13 +1329,13 @@ do
                 return Maybe.nothing()
             end
             function Toolbelt.transposeMaybe(maybe)
-                local m = uncheckedMaybe(maybe)
+                local m = (uncheckedMaybe(maybe))
 
                 if m.kind == 'Nothing' then
                     return Result.ok(Maybe.nothing())
                 end
 
-                local r = uncheckedResult(m.value)
+                local r = (uncheckedResult(m.value))
 
                 if r.kind == 'Ok' then
                     return Result.ok(Maybe.just(r.value))
@@ -1375,7 +1370,7 @@ do
             local Toolbelt = __DARKLUA_BUNDLE_MODULES.g()
 
             return {
-                version = '0.2.1',
+                version = '0.2.2',
                 Delay = Delay,
                 Exhaustive = Exhaustive,
                 Maybe = Maybe,

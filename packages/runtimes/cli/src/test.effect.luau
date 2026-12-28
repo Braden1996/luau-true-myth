@@ -10,20 +10,26 @@ local Source = require("../../../libraries/luau/pure/true-myth/src/TrueMyth")
 type Lib = typeof(Source)
 type SpecModule = Harness.SpecModule<Lib>
 
-local function uncheckedLibraryTable(library: unknown): { [string]: any }
-	return library :: any
+type Fields = { [string]: unknown }
+
+local function libraryTable(library: unknown): Fields
+	assert(type(library) == "table", "expected a library table")
+	return library :: Fields
 end
 
-local function uncheckedModuleOf(lib: Lib, name: string): { [string]: any }
-	return (lib :: any)[name]
+local function moduleOf(lib: Lib, name: string): Fields
+	return libraryTable(libraryTable(lib)[name])
 end
 
-local function uncheckedAsLib(wrapped: { [string]: any }): Lib
-	return wrapped :: any
+local function instrumentedLibrary(wrapped: unknown): Lib
+	return wrapped :: Lib
 end
 
 local function uncheckedRequireSpec(path: string): SpecModule
-	return (require :: any)(path)
+	local loadSpec: (string) -> unknown = require
+	local spec = loadSpec(path)
+	assert(type(spec) == "table" and type((spec :: Fields).suite) == "function", "expected a suite at " .. path)
+	return spec :: SpecModule
 end
 
 local BUNDLE = "dist/TrueMyth.lua"
@@ -37,7 +43,7 @@ if not lua51.ok then
 end
 local MODULES = { "Delay", "Exhaustive", "Maybe", "Result", "Task", "Toolbelt" }
 
-local LUA51_GLOBALS: { [string]: any } = {
+local LUA51_GLOBALS: Fields = {
 	assert = assert,
 	error = error,
 	getmetatable = getmetatable,
@@ -57,14 +63,14 @@ local LUA51_GLOBALS: { [string]: any } = {
 	unpack = table.unpack,
 	xpcall = xpcall,
 }
-type Library = { source: { [string]: any }, names: { string } }
+type Library = { source: Fields, names: { string } }
 local LUA51_LIBRARIES: { [string]: Library } = {
 	coroutine = {
-		source = uncheckedLibraryTable(coroutine),
+		source = libraryTable(coroutine),
 		names = { "create", "resume", "running", "status", "wrap", "yield" },
 	},
 	math = {
-		source = uncheckedLibraryTable(math),
+		source = libraryTable(math),
 		names = {
 			"abs",
 			"acos",
@@ -99,7 +105,7 @@ local LUA51_LIBRARIES: { [string]: Library } = {
 		},
 	},
 	string = {
-		source = uncheckedLibraryTable(string),
+		source = libraryTable(string),
 		names = {
 			"byte",
 			"char",
@@ -116,11 +122,11 @@ local LUA51_LIBRARIES: { [string]: Library } = {
 			"upper",
 		},
 	},
-	table = { source = uncheckedLibraryTable(table), names = { "concat", "insert", "remove", "sort" } },
+	table = { source = libraryTable(table), names = { "concat", "insert", "remove", "sort" } },
 }
 
-local function lua51Environment(): { [string]: any }
-	local env: { [string]: any } = table.clone(LUA51_GLOBALS)
+local function lua51Environment(): Fields
+	local env: Fields = table.clone(LUA51_GLOBALS)
 	for library, spec in LUA51_LIBRARIES do
 		local copy = {}
 		for _, name in spec.names do
@@ -132,13 +138,13 @@ local function lua51Environment(): { [string]: any }
 	return env
 end
 
-local function loadBundle(): (Lib, { [string]: any })
+local function loadBundle(): (Lib, Fields)
 	if not fs.isFile(BUNDLE) then
 		error(BUNDLE .. " is missing: run `sgt run bundle` first", 0)
 	end
 	local env = lua51Environment()
 	local chunk = luau.load(fs.readFile(BUNDLE), { debugName = BUNDLE, environment = env, injectGlobals = false })
-	local namespace: { [string]: any } = {}
+	local namespace: Fields = {}
 	local returned = chunk("MyAddon", namespace)
 	if namespace.TrueMyth ~= returned then
 		error(BUNDLE .. ": the addon namespace did not receive the library", 0)
@@ -152,17 +158,17 @@ local function loadBundle(): (Lib, { [string]: any })
 end
 
 local function instrument(lib: Lib, used: { [string]: true }): Lib
-	local wrapped: { [string]: any } = { version = lib.version }
+	local wrapped: Fields = { version = lib.version }
 	for _, name in MODULES do
-		local module = uncheckedModuleOf(lib, name)
+		local module = moduleOf(lib, name)
 		wrapped[name] = setmetatable({}, {
-			__index = function(_, key: string): any
+			__index = function(_, key: string): unknown
 				used[name .. "." .. key] = true
 				return module[key]
 			end,
 		})
 	end
-	return uncheckedAsLib(wrapped)
+	return instrumentedLibrary(wrapped)
 end
 
 local specFiles = {}
@@ -210,7 +216,7 @@ end
 
 local missing = {}
 for _, name in MODULES do
-	for key, value in uncheckedModuleOf(Source, name) do
+	for key, value in moduleOf(Source, name) do
 		if type(value) == "function" and not used[name .. "." .. key] then
 			table.insert(missing, name .. "." .. key)
 		end

@@ -5,7 +5,7 @@ description: How luau-true-myth adapts true-myth's ideas to Lua and Luau, and wh
 
 true-myth was designed for TypeScript running on JavaScript engines. Lua is a different world: smaller, with no
 classes, no promises, and in World of Warcraft a 20-year-old version of the language. This page covers what that
-changes. For every decision, with the reasoning, see [Design](../../project/design/).
+changes. For every decision, with the reasoning, see [Design](https://braden1996.github.io/luau-true-myth/project/design/).
 
 ## Values are data, not objects
 
@@ -54,11 +54,11 @@ TypeScript checks things that Luau does not, so the library helps in a few place
 The library's types need Luau's new type checker (the "new solver"). It is more capable, but still young, and the
 most obvious way to write generic functions like `Result.map` trips over one of its bugs. The library's signatures
 are written to avoid it, which is why they read the result's whole type and pick the value and error types back out
-(`OkOf<R>`, `ErrOf<R>`). You do not need to write anything differently. [Tips for the new solver](../../understanding/new-solver-tips/)
+(`OkOf<R>`, `ErrOf<R>`). You do not need to write anything differently. [Tips for the new solver](https://braden1996.github.io/luau-true-myth/understanding/new-solver-tips/)
 lists the few things to keep in mind.
 
 ## What was left out
 
 Some true-myth features do not fit Lua: currying (`map(f)(result)`), promise conversion, `toJSON` (values are
-already plain data), and functions that throw on a failure. [Design](../../project/design/#not-ported) lists each
+already plain data), and functions that throw on a failure. [Design](https://braden1996.github.io/luau-true-myth/project/design/#not-ported) lists each
 one and why.

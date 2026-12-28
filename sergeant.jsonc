@@ -4,6 +4,7 @@
     "ts",
     "bun",
     "oxlint",
+    "syncpack",
     "astro",
     "luau",
     "lune",
@@ -14,18 +15,24 @@
     "lychee",
     "secrets",
   ],
-  "packages": ["packages/libraries/*/*/*", "packages/runtimes/*"],
+  "workspace": {
+    "packages": ["packages/libraries/*/*/*", "packages/runtimes/*"],
+    "outside": [
+      {
+        "files": ["tests/pass/*.luau", "tests/fail/*.luau"],
+        "reason": "check.fixtures runs luau-lsp on each example and compares each negative case with its expected diagnostics.",
+      },
+    ],
+  },
+  "lint": { "warnings": "error" },
   "unused": {
     "enabled": true,
-    "rules": { "testOnly": "error", "devOnly": "error" },
+    "rules": { "dependencies": "error", "testOnly": "error", "devOnly": "error" },
   },
   "luau": {
     "target": "luau",
     "runtime": "lune",
     "strictLints": true,
-  },
-  "cache": {
-    "untrackable": "degrade",
   },
   "boundaries": {
     "noUnitCycles": true,

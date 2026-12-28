@@ -1,5 +1,6 @@
 {
   "name": "luau-true-myth-workspace",
+  "version": "0.0.0",
   "private": true,
   "type": "module",
   "packageManager": "bun@1.4.4",
@@ -13,15 +14,17 @@
       "@types/bun": "1.4.4",
       "@types/node": "26.6.6",
       "astro": "7.4.12",
-      "luau-web-checker": "https://github.com/Braden1996/luau-web-checker/releases/download/v0.4.1/luau-web-checker-0.4.1.tgz",
-      "starlight-luau": "0.3.1"
+      "luau-web-checker": "https://github.com/Braden1996/luau-web-checker/releases/download/v0.4.2/luau-web-checker-0.4.2.tgz",
+      "starlight-luau": "0.3.2"
     }
   },
   "devDependencies": {
-    "@sgt-build/oxlint-config": "0.27.0",
-    "@sgt-build/tsconfig": "0.27.0",
+    "@sgt-build/oxlint-config": "0.34.1",
+    "@sgt-build/tsconfig": "0.34.1",
+    "@sgt-build/syncpack-config": "0.34.1",
     "oxlint": "1.93.0",
     "oxlint-tsgolint": "7.0.2007",
+    "syncpack": "15.5.0",
     "typescript": "6.0.3"
   }
 }

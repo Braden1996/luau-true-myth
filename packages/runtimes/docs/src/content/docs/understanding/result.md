@@ -107,5 +107,5 @@ end)
 - **At the edge with code that raises.** Wrap it once with `Result.safe` or `Result.tryOrElse`, so the rest of your
   code never needs `pcall`.
 
-See the [Result API](../../api/result/) for every function, and [Exhaustive matching](../exhaustive-matching/) for
+See the [Result API](https://braden1996.github.io/luau-true-myth/api/result/) for every function, and [Exhaustive matching](https://braden1996.github.io/luau-true-myth/understanding/exhaustive-matching/) for
 handling every error variant.

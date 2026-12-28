@@ -80,22 +80,22 @@ export type RetryOptions<E> = {
 }
 
 type UntypedTaskRecord = {
-	state: State<any, any>,
-	waiters: { (result: Result<any, any>) -> () },
+	state: State<unknown, unknown>,
+	waiters: { (result: Result<unknown, unknown>) -> () },
 }
 
 local PENDING_STATE: Pending = { kind = "Pending" }
 
 local function uncheckedWeakKeyedThreads(): { [thread]: true }
-	return setmetatable({}, { __mode = "k" }) :: any
+	return setmetatable({} :: { [thread]: true }, { __mode = "k" })
 end
 
 local asyncThreads = uncheckedWeakKeyedThreads()
 
 local Task = {}
 
-local function uncheckedResult(value: unknown): Result<any, any>
-	return value :: any
+local function uncheckedResult(value: unknown): Result<unknown, unknown>
+	return value :: Result<unknown, unknown>
 end
 
 local function newPendingRecord(): UntypedTaskRecord
@@ -103,17 +103,17 @@ local function newPendingRecord(): UntypedTaskRecord
 end
 
 local function uncheckedRecordOf(task: unknown): UntypedTaskRecord
-	return task :: any
+	return task :: UntypedTaskRecord
 end
 
-local function toResult(state: Resolved<any> | Rejected<any>): Result<any, any>
+local function toResult(state: Resolved<unknown> | Rejected<unknown>): Result<unknown, unknown>
 	if state.kind == "Resolved" then
 		return Result.ok(state.value)
 	end
 	return Result.err(state.reason)
 end
 
-local function settle(task: UntypedTaskRecord, state: Resolved<any> | Rejected<any>)
+local function settle(task: UntypedTaskRecord, state: Resolved<unknown> | Rejected<unknown>)
 	if task.state.kind ~= "Pending" then
 		return
 	end
@@ -134,7 +134,7 @@ local function rejectRecord(task: UntypedTaskRecord, reason: unknown)
 	settle(task, { kind = "Rejected", reason = reason })
 end
 
-local function whenRecordSettles(task: unknown, callback: (result: Result<any, any>) -> ())
+local function uncheckedWhenRecordSettles(task: unknown, callback: (result: Result<unknown, unknown>) -> ())
 	local inner = uncheckedRecordOf(task)
 	local state = inner.state
 	if state.kind == "Pending" then
@@ -145,7 +145,7 @@ local function whenRecordSettles(task: unknown, callback: (result: Result<any, a
 end
 
 local function settleLike(source: unknown, target: UntypedTaskRecord)
-	whenRecordSettles(source, function(result: Result<any, any>)
+	uncheckedWhenRecordSettles(source, function(result: Result<unknown, unknown>)
 		if result.kind == "Ok" then
 			resolveRecord(target, result.value)
 		else
@@ -155,7 +155,7 @@ local function settleLike(source: unknown, target: UntypedTaskRecord)
 end
 
 function Task.whenSettled<K>(task: K, callback: (result: Result<ValueOf<K>, ReasonOf<K>>) -> ())
-	whenRecordSettles(task, callback)
+	uncheckedWhenRecordSettles(task, callback :: (result: Result<unknown, unknown>) -> ())
 end
 
 function Task.new<T, E>(executor: (resolve: (value: T) -> (), reject: (reason: E) -> ()) -> ()): Task<T, E>
@@ -165,13 +165,13 @@ function Task.new<T, E>(executor: (resolve: (value: T) -> (), reject: (reason: E
 	end, function(reason: E)
 		rejectRecord(task, reason)
 	end)
-	return task
+	return task :: Task<T, E>
 end
 
 function Task.withResolvers<T, E>(): Deferred<T, E>
 	local task = newPendingRecord()
 	return {
-		task = task,
+		task = task :: Task<T, E>,
 		resolve = function(value: T)
 			resolveRecord(task, value)
 		end,
@@ -184,13 +184,13 @@ end
 function Task.resolve<T>(value: T): Task<T, never>
 	local task = newPendingRecord()
 	resolveRecord(task, value)
-	return task
+	return task :: Task<T, never>
 end
 
 function Task.reject<E>(reason: E): Task<never, E>
 	local task = newPendingRecord()
 	rejectRecord(task, reason)
-	return task
+	return task :: Task<never, E>
 end
 
 function Task.fromResult<R>(result: R): Task<OkOf<R>, ErrOf<R>>
@@ -201,7 +201,7 @@ function Task.fromResult<R>(result: R): Task<OkOf<R>, ErrOf<R>>
 	else
 		rejectRecord(task, r.error)
 	end
-	return task
+	return task :: Task<OkOf<R>, ErrOf<R>>
 end
 
 function Task.peek<K>(task: K): Result<ValueOf<K>, ReasonOf<K>>?
@@ -209,7 +209,7 @@ function Task.peek<K>(task: K): Result<ValueOf<K>, ReasonOf<K>>?
 	if state.kind == "Pending" then
 		return nil
 	end
-	return toResult(state)
+	return toResult(state) :: Result<ValueOf<K>, ReasonOf<K>>
 end
 
 function Task.isPending<T, E>(task: Task<T, E>): boolean
@@ -226,98 +226,98 @@ end
 
 function Task.map<K, U>(task: K, f: (value: ValueOf<K>) -> U): Task<U, ReasonOf<K>>
 	local target = newPendingRecord()
-	whenRecordSettles(task, function(result: Result<any, any>)
+	Task.whenSettled(task, function(result: Result<ValueOf<K>, ReasonOf<K>>)
 		if result.kind == "Ok" then
 			resolveRecord(target, f(result.value))
 		else
 			rejectRecord(target, result.error)
 		end
 	end)
-	return target
+	return target :: Task<U, ReasonOf<K>>
 end
 
 function Task.mapRejected<K, F>(task: K, f: (reason: ReasonOf<K>) -> F): Task<ValueOf<K>, F>
 	local target = newPendingRecord()
-	whenRecordSettles(task, function(result: Result<any, any>)
+	Task.whenSettled(task, function(result: Result<ValueOf<K>, ReasonOf<K>>)
 		if result.kind == "Ok" then
 			resolveRecord(target, result.value)
 		else
 			rejectRecord(target, f(result.error))
 		end
 	end)
-	return target
+	return target :: Task<ValueOf<K>, F>
 end
 
 function Task.andThen<K, L>(task: K, f: (value: ValueOf<K>) -> L): Task<ValueOf<L>, ReasonOf<K> | ReasonOf<L>>
 	local target = newPendingRecord()
-	whenRecordSettles(task, function(result: Result<any, any>)
+	Task.whenSettled(task, function(result: Result<ValueOf<K>, ReasonOf<K>>)
 		if result.kind == "Ok" then
 			settleLike(f(result.value), target)
 		else
 			rejectRecord(target, result.error)
 		end
 	end)
-	return target
+	return target :: Task<ValueOf<L>, ReasonOf<K> | ReasonOf<L>>
 end
 
 function Task.orElse<K, L>(task: K, f: (reason: ReasonOf<K>) -> L): Task<ValueOf<K> | ValueOf<L>, ReasonOf<L>>
 	local target = newPendingRecord()
-	whenRecordSettles(task, function(result: Result<any, any>)
+	Task.whenSettled(task, function(result: Result<ValueOf<K>, ReasonOf<K>>)
 		if result.kind == "Ok" then
 			resolveRecord(target, result.value)
 		else
 			settleLike(f(result.error), target)
 		end
 	end)
-	return target
+	return target :: Task<ValueOf<K> | ValueOf<L>, ReasonOf<L>>
 end
 
 function Task.and_<K, L>(task: K, other: L): Task<ValueOf<L>, ReasonOf<K> | ReasonOf<L>>
 	local target = newPendingRecord()
-	whenRecordSettles(task, function(result: Result<any, any>)
+	Task.whenSettled(task, function(result: Result<ValueOf<K>, ReasonOf<K>>)
 		if result.kind == "Ok" then
 			settleLike(other, target)
 		else
 			rejectRecord(target, result.error)
 		end
 	end)
-	return target
+	return target :: Task<ValueOf<L>, ReasonOf<K> | ReasonOf<L>>
 end
 
 function Task.or_<K, L>(task: K, other: L): Task<ValueOf<K> | ValueOf<L>, ReasonOf<L>>
 	local target = newPendingRecord()
-	whenRecordSettles(task, function(result: Result<any, any>)
+	Task.whenSettled(task, function(result: Result<ValueOf<K>, ReasonOf<K>>)
 		if result.kind == "Ok" then
 			resolveRecord(target, result.value)
 		else
 			settleLike(other, target)
 		end
 	end)
-	return target
+	return target :: Task<ValueOf<K> | ValueOf<L>, ReasonOf<L>>
 end
 
 function Task.match<K, A>(task: K, matcher: Matcher<ValueOf<K>, ReasonOf<K>, A>): Task<A, never>
 	local target = newPendingRecord()
-	whenRecordSettles(task, function(result: Result<any, any>)
+	Task.whenSettled(task, function(result: Result<ValueOf<K>, ReasonOf<K>>)
 		if result.kind == "Ok" then
 			resolveRecord(target, matcher.Resolved(result.value))
 		else
 			resolveRecord(target, matcher.Rejected(result.error))
 		end
 	end)
-	return target
+	return target :: Task<A, never>
 end
 
 function Task.toResult<K>(task: K): Task<Result<ValueOf<K>, ReasonOf<K>>, never>
 	local target = newPendingRecord()
-	whenRecordSettles(task, function(result: Result<any, any>)
+	Task.whenSettled(task, function(result: Result<ValueOf<K>, ReasonOf<K>>)
 		resolveRecord(target, result)
 	end)
-	return target
+	return target :: Task<Result<ValueOf<K>, ReasonOf<K>>, never>
 end
 
 function Task.inspect<K>(task: K, f: (value: ValueOf<K>) -> ()): K
-	whenRecordSettles(task, function(result: Result<any, any>)
+	Task.whenSettled(task, function(result: Result<ValueOf<K>, ReasonOf<K>>)
 		if result.kind == "Ok" then
 			f(result.value)
 		end
@@ -326,7 +326,7 @@ function Task.inspect<K>(task: K, f: (value: ValueOf<K>) -> ()): K
 end
 
 function Task.inspectRejected<K>(task: K, f: (reason: ReasonOf<K>) -> ()): K
-	whenRecordSettles(task, function(result: Result<any, any>)
+	Task.whenSettled(task, function(result: Result<ValueOf<K>, ReasonOf<K>>)
 		if result.kind == "Err" then
 			f(result.error)
 		end
@@ -336,14 +336,14 @@ end
 
 function Task.all<K>(tasks: { K }): Task<{ ValueOf<K> }, ReasonOf<K>>
 	local target = newPendingRecord()
-	local values: { any } = {}
+	local values: { ValueOf<K> } = {}
 	local remaining = #tasks
 	if remaining == 0 then
 		resolveRecord(target, values)
-		return target
+		return target :: Task<{ ValueOf<K> }, ReasonOf<K>>
 	end
 	for index, task in ipairs(tasks) do
-		whenRecordSettles(task, function(result: Result<any, any>)
+		Task.whenSettled(task, function(result: Result<ValueOf<K>, ReasonOf<K>>)
 			if result.kind == "Ok" then
 				values[index] = result.value
 				remaining = remaining - 1
@@ -355,19 +355,19 @@ function Task.all<K>(tasks: { K }): Task<{ ValueOf<K> }, ReasonOf<K>>
 			end
 		end)
 	end
-	return target
+	return target :: Task<{ ValueOf<K> }, ReasonOf<K>>
 end
 
 function Task.allSettled<K>(tasks: { K }): Task<{ Result<ValueOf<K>, ReasonOf<K>> }, never>
 	local target = newPendingRecord()
-	local results: { Result<any, any> } = {}
+	local results: { Result<ValueOf<K>, ReasonOf<K>> } = {}
 	local remaining = #tasks
 	if remaining == 0 then
 		resolveRecord(target, results)
-		return target
+		return target :: Task<{ Result<ValueOf<K>, ReasonOf<K>> }, never>
 	end
 	for index, task in ipairs(tasks) do
-		whenRecordSettles(task, function(result: Result<any, any>)
+		Task.whenSettled(task, function(result: Result<ValueOf<K>, ReasonOf<K>>)
 			results[index] = result
 			remaining = remaining - 1
 			if remaining == 0 then
@@ -375,19 +375,19 @@ function Task.allSettled<K>(tasks: { K }): Task<{ Result<ValueOf<K>, ReasonOf<K>
 			end
 		end)
 	end
-	return target
+	return target :: Task<{ Result<ValueOf<K>, ReasonOf<K>> }, never>
 end
 
 function Task.any<K>(tasks: { K }): Task<ValueOf<K>, { ReasonOf<K> }>
 	local target = newPendingRecord()
-	local reasons: { any } = {}
+	local reasons: { ReasonOf<K> } = {}
 	local remaining = #tasks
 	if remaining == 0 then
 		rejectRecord(target, reasons)
-		return target
+		return target :: Task<ValueOf<K>, { ReasonOf<K> }>
 	end
 	for index, task in ipairs(tasks) do
-		whenRecordSettles(task, function(result: Result<any, any>)
+		Task.whenSettled(task, function(result: Result<ValueOf<K>, ReasonOf<K>>)
 			if result.kind == "Ok" then
 				resolveRecord(target, result.value)
 			else
@@ -399,7 +399,7 @@ function Task.any<K>(tasks: { K }): Task<ValueOf<K>, { ReasonOf<K> }>
 			end
 		end)
 	end
-	return target
+	return target :: Task<ValueOf<K>, { ReasonOf<K> }>
 end
 
 function Task.race<K>(tasks: { K }): Task<ValueOf<K>, ReasonOf<K>>
@@ -407,7 +407,7 @@ function Task.race<K>(tasks: { K }): Task<ValueOf<K>, ReasonOf<K>>
 	for _, task in ipairs(tasks) do
 		settleLike(task, target)
 	end
-	return target
+	return target :: Task<ValueOf<K>, ReasonOf<K>>
 end
 
 function Task.async<R>(body: () -> R): Task<OkOf<R>, ErrOf<R>>
@@ -425,20 +425,20 @@ function Task.async<R>(body: () -> R): Task<OkOf<R>, ErrOf<R>>
 	if not ok then
 		error(raised, 0)
 	end
-	return task
+	return task :: Task<OkOf<R>, ErrOf<R>>
 end
 
 function Task.await<K>(task: K): Result<ValueOf<K>, ReasonOf<K>>
 	local state = uncheckedRecordOf(task).state
 	if state.kind ~= "Pending" then
-		return toResult(state)
+		return toResult(state) :: Result<ValueOf<K>, ReasonOf<K>>
 	end
 	local thread = coroutine.running()
 	if thread == nil or not asyncThreads[thread] then
 		error("Task.await: called outside Task.async", 2)
 	end
-	local settled: Result<any, any>? = nil
-	whenRecordSettles(task, function(result: Result<any, any>)
+	local settled: Result<ValueOf<K>, ReasonOf<K>>? = nil
+	Task.whenSettled(task, function(result: Result<ValueOf<K>, ReasonOf<K>>)
 		settled = result
 		local ok, raised = coroutine.resume(thread)
 		if not ok then
@@ -459,7 +459,7 @@ function Task.timer(seconds: number, schedule: Schedule): Task<number, never>
 	schedule(seconds, function()
 		resolveRecord(task, seconds)
 	end)
-	return task
+	return task :: Task<number, never>
 end
 
 function Task.timeout<K>(task: K, seconds: number, schedule: Schedule): Task<ValueOf<K>, ReasonOf<K> | Timeout>
@@ -469,19 +469,7 @@ function Task.timeout<K>(task: K, seconds: number, schedule: Schedule): Task<Val
 		local timeout: Timeout = { kind = "Timeout", seconds = seconds }
 		rejectRecord(target, timeout)
 	end)
-	return target
-end
-
-local function delayBeforeNextAttempt(
-	reason: unknown,
-	status: RetryStatus,
-	strategy: Delay.Strategy,
-	shouldRetry: ((reason: any, status: RetryStatus) -> boolean)?
-): number?
-	if shouldRetry ~= nil and not shouldRetry(reason, status) then
-		return nil
-	end
-	return strategy()
+	return target :: Task<ValueOf<K>, ReasonOf<K> | Timeout>
 end
 
 local function waitThen(seconds: number, schedule: Schedule?, continue: () -> ())
@@ -502,11 +490,11 @@ function Task.withRetries<K>(
 	local schedule = if options then options.schedule else nil
 	local shouldRetry = if options then options.shouldRetry else nil
 	local target = newPendingRecord()
-	local rejections: { any } = {}
+	local rejections: { ReasonOf<K> } = {}
 	local elapsed = 0
 
 	local function giveUp(attempts: number)
-		local failed: RetryFailed<any> = {
+		local failed: RetryFailed<ReasonOf<K>> = {
 			kind = "RetryFailed",
 			tries = attempts,
 			elapsed = elapsed,
@@ -515,15 +503,22 @@ function Task.withRetries<K>(
 		rejectRecord(target, failed)
 	end
 
+	local function delayBeforeNextAttempt(reason: ReasonOf<K>, status: RetryStatus): number?
+		if shouldRetry ~= nil and not shouldRetry(reason, status) then
+			return nil
+		end
+		return strategy()
+	end
+
 	local function attempt(count: number)
 		local status: RetryStatus = { count = count, elapsed = elapsed }
-		whenRecordSettles(retryable(status), function(result: Result<any, any>)
+		Task.whenSettled(retryable(status), function(result: Result<ValueOf<K>, ReasonOf<K>>)
 			if result.kind == "Ok" then
 				resolveRecord(target, result.value)
 				return
 			end
-			table.insert(rejections, result.error)
-			local delay = delayBeforeNextAttempt(result.error, status, strategy, shouldRetry)
+			(table.insert :: ({ ReasonOf<K> }, ReasonOf<K>) -> ())(rejections, result.error)
+			local delay = delayBeforeNextAttempt(result.error, status)
 			if delay == nil then
 				giveUp(count + 1)
 				return
@@ -536,7 +531,7 @@ function Task.withRetries<K>(
 	end
 
 	attempt(0)
-	return target
+	return target :: Task<ValueOf<K>, RetryFailed<ReasonOf<K>>>
 end
 
 return Task

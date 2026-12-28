@@ -95,4 +95,4 @@ caps any of them.
 - **Not for work that finishes immediately.** If you already have the answer, return a `Result`. `Task.fromResult`
   turns one into a task when an API needs a task.
 
-See the [Task API](../../api/task/) and the [Delay API](../../api/delay/).
+See the [Task API](https://braden1996.github.io/luau-true-myth/api/task/) and the [Delay API](https://braden1996.github.io/luau-true-myth/api/delay/).

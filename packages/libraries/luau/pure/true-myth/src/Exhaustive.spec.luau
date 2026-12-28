@@ -8,7 +8,7 @@ type Result<T, E> = Types.Result<T, E>
 type Shape = { read kind: "Circle", read radius: number } | { read kind: "Square", read side: number }
 
 local function uncheckedShape(value: unknown): Shape
-	return value :: any
+	return value :: Shape
 end
 
 return Harness.spec(Types, function(lib: Lib, t: Harness.T)

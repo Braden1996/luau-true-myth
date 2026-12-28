@@ -21,8 +21,8 @@ export type SpecModule<Lib> = {
 
 export type Report = { passed: number, failed: { string } }
 
-local function uncheckedFields(value: unknown): { [any]: any }
-	return value :: any
+local function uncheckedFields(value: unknown): { [unknown]: unknown }
+	return value :: { [unknown]: unknown }
 end
 
 local function render(value: unknown, depth: number?): string
@@ -32,11 +32,11 @@ local function render(value: unknown, depth: number?): string
 	elseif type(value) ~= "table" or level > 3 then
 		return tostring(value)
 	end
-	local keys = {}
+	local keys: { unknown } = {}
 	for key in pairs(uncheckedFields(value)) do
 		table.insert(keys, key)
 	end
-	table.sort(keys, function(a: any, b: any): boolean
+	table.sort(keys, function(a: unknown, b: unknown): boolean
 		return tostring(a) < tostring(b)
 	end)
 	local parts = {}

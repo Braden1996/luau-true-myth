@@ -6,7 +6,14 @@ local process = require("@lune/process")
 local TrueMyth = require("../../../libraries/luau/pure/true-myth/src/TrueMyth")
 
 local OUTPUT = ".github/banner.svg"
-local MODULES = { "Delay", "Exhaustive", "Maybe", "Result", "Task", "Toolbelt" }
+local MODULES: { unknown } = {
+	TrueMyth.Delay,
+	TrueMyth.Exhaustive,
+	TrueMyth.Maybe,
+	TrueMyth.Result,
+	TrueMyth.Task,
+	TrueMyth.Toolbelt,
+}
 
 type Attributes = { [string]: string | number }
 
@@ -47,14 +54,10 @@ end
 local MONO = "'JetBrains Mono','Cascadia Code',Consolas,monospace"
 local SANS = "'Segoe UI','Inter','Helvetica Neue',Arial,sans-serif"
 
-local function uncheckedModuleOf(name: string): { [string]: any }
-	return (TrueMyth :: any)[name]
-end
-
 local function svg(): string
 	local functions = 0
-	for _, name in MODULES do
-		for _, value in uncheckedModuleOf(name) do
+	for _, module in MODULES do
+		for _, value in module :: { [string]: unknown } do
 			if type(value) == "function" then
 				functions += 1
 			end

@@ -3,7 +3,7 @@ title: Introduction
 description: What luau-true-myth is, the everyday problems it solves in Luau, and how it differs from the TypeScript original.
 ---
 
-If you just want to use it, jump to [Install](../getting-started/install/) or take the [Tour](../getting-started/tour/).
+If you just want to use it, jump to [Install](https://braden1996.github.io/luau-true-myth/getting-started/install/) or take the [Tour](https://braden1996.github.io/luau-true-myth/getting-started/tour/).
 
 ## What is it?
 
@@ -55,16 +55,16 @@ the places Luau code runs:
 - **Checks that Luau does not do on its own.** Luau will not warn you when an `if` chain forgets a case, so the
   library adds `Exhaustive.casesHandled`, which turns a forgotten case into a type error.
 - **Shaped around Luau's type checker.** Some signatures look unusual because they are written to work well with
-  Luau's newer type checker. You rarely need to think about this. The [details](../background/lua-vs-typescript/)
+  Luau's newer type checker. You rarely need to think about this. The [details](https://braden1996.github.io/luau-true-myth/background/lua-vs-typescript/)
   are there if you are curious.
 
 ## Using these docs
 
-- [Install](../getting-started/install/) and [Editor setup](../getting-started/editor-setup/) get you running.
-- The [Tour](../getting-started/tour/) shows all three types in a few minutes.
-- **Understanding** explains each type in depth: [Maybe](../understanding/maybe/), [Result](../understanding/result/),
-  [Task](../understanding/task/) and [Exhaustive matching](../understanding/exhaustive-matching/).
-- The [API reference](../api/) lists every function.
-- **Background** covers [what is different in Lua](../background/lua-vs-typescript/), the
-  [design decisions](../project/design/) and the [strict Luau guide](../project/strict-luau-guide/) the library
+- [Install](https://braden1996.github.io/luau-true-myth/getting-started/install/) and [Editor setup](https://braden1996.github.io/luau-true-myth/getting-started/editor-setup/) get you running.
+- The [Tour](https://braden1996.github.io/luau-true-myth/getting-started/tour/) shows all three types in a few minutes.
+- **Understanding** explains each type in depth: [Maybe](https://braden1996.github.io/luau-true-myth/understanding/maybe/), [Result](https://braden1996.github.io/luau-true-myth/understanding/result/),
+  [Task](https://braden1996.github.io/luau-true-myth/understanding/task/) and [Exhaustive matching](https://braden1996.github.io/luau-true-myth/understanding/exhaustive-matching/).
+- The [API reference](https://braden1996.github.io/luau-true-myth/api/) lists every function.
+- **Background** covers [what is different in Lua](https://braden1996.github.io/luau-true-myth/background/lua-vs-typescript/), the
+  [design decisions](https://braden1996.github.io/luau-true-myth/project/design/) and the [strict Luau guide](https://braden1996.github.io/luau-true-myth/project/strict-luau-guide/) the library
   follows.

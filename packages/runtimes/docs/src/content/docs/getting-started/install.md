@@ -37,4 +37,4 @@ local Result = ns.TrueMyth.Result
 ## Versions
 
 Pin a release. Releases follow semantic versioning: a minor version for anything that can break existing code,
-including stricter types. The [changelog](../../project/changelog/) lists every change.
+including stricter types. The [changelog](https://braden1996.github.io/luau-true-myth/project/changelog/) lists every change.

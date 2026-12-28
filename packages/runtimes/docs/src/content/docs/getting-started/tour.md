@@ -28,7 +28,7 @@ local greeting = Maybe.match(target, {
 })
 ```
 
-You cannot get the name out without saying what happens when there is none. [More on Maybe](../../understanding/maybe/).
+You cannot get the name out without saying what happens when there is none. [More on Maybe](https://braden1996.github.io/luau-true-myth/understanding/maybe/).
 
 ## Result: an operation that can fail
 
@@ -48,7 +48,7 @@ local title = Result.mapOr(findQuest(42), "Unknown quest", function(quest: Quest
 end)
 ```
 
-The failure is part of the function's type, so every caller knows it can happen. [More on Result](../../understanding/result/).
+The failure is part of the function's type, so every caller knows it can happen. [More on Result](https://braden1996.github.io/luau-true-myth/understanding/result/).
 
 ## Task: a result that arrives later
 
@@ -68,7 +68,7 @@ end)
 ```
 
 `Task.await` pauses until the quest arrives, then hands back a `Result`. No callbacks to forget, and no error that
-disappears. [More on Task](../../understanding/task/).
+disappears. [More on Task](https://braden1996.github.io/luau-true-myth/understanding/task/).
 
 ## Handling every case
 
@@ -88,4 +88,4 @@ end
 ```
 
 Add a new kind of error later and forget it here, and the type checker points at this line.
-[More on exhaustive matching](../../understanding/exhaustive-matching/).
+[More on exhaustive matching](https://braden1996.github.io/luau-true-myth/understanding/exhaustive-matching/).

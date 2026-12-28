@@ -5,6 +5,14 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.2.2] - 2026-12-28
+
+### Changed
+
+- Check task state and retry callbacks with stricter types. The public API is unchanged.
+- Build and check True Myth with Sergeant 0.34.1 and Woof 0.3.7.
+- Run strict dependency checks and validate the documentation examples with Luau Web Checker 0.4.2.
+
 ## [0.2.1] - 2026-12-18
 
 ### Changed
